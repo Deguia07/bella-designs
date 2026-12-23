@@ -186,22 +186,45 @@ function BehindTheCraft() {
     <section className="craft-band">
       <div className="container craft-inner">
         <div className="phone-mock" aria-hidden="true">
+          <span className="phone-btn phone-btn-l" />
+          <span className="phone-btn phone-btn-r" />
           <div className="phone-screen">
+            <div className="phone-status">
+              <b>9:41</b>
+              <span className="phone-island" />
+              <span className="phone-icons"><i className="sig" /><i className="wifi" /><i className="bat" /></span>
+            </div>
             <div className="phone-head">
-              <strong>@belladesignsph</strong>
+              <div className="phone-profile">
+                <img src="/favicon.png" alt="" />
+                <div>
+                  <strong>@belladesignsph</strong>
+                  <small>Create · Print · Cut · Inspire</small>
+                </div>
+              </div>
               <div className="phone-tabs"><span className="on">Latest</span><span>Popular</span><span>Oldest</span></div>
             </div>
-            <div className="phone-feed">
-              {feed.map((p) => (
-                <div key={p.id} className="phone-post">
-                  <img src={p.image} alt="" loading="lazy" />
-                  <div>
-                    <b>{p.name}</b>
-                    <small>Bella Designs</small>
+            <div className="phone-viewport">
+              <div className="phone-feed">
+                {[...feed, ...feed].map((p, i) => (
+                  <div key={i} className="phone-post">
+                    <span className="phone-thumb">
+                      <img src={p.image} alt="" loading="lazy" />
+                      <i className="phone-play"><Play size={10} fill="currentColor" /></i>
+                      <em>{["0:42", "1:08", "0:35", "2:14", "0:58", "1:21"][i % 6]}</em>
+                    </span>
+                    <div>
+                      <b>{p.name}</b>
+                      <small>{["2.4K", "1.1K", "860", "3.2K", "940", "1.7K"][i % 6]} views · {["2d", "5d", "1w", "1w", "2w", "3w"][i % 6]} ago</small>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
+            <nav className="phone-nav">
+              <span className="on" /><span /><span className="plus">+</span><span /><span />
+            </nav>
+            <span className="phone-home" />
           </div>
         </div>
 
