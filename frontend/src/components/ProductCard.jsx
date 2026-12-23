@@ -1,5 +1,7 @@
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
+import { Eye, MessageCircle, ArrowRight } from 'lucide-react';
+import QuickView from './QuickView';
 import { useChat } from '../context/ChatContext';
 import ProductArt from './ProductArt';
 import { formatPeso, productToCartItem } from '../utils/format';
@@ -12,6 +14,8 @@ export default function ProductCard({ product }) {
   const { addItem } = useCart();
   const toast = useToast();
   const { openChat } = useChat();
+  const [quick, setQuick] = useState(false);
+  const closeQuick = useCallback(() => setQuick(false), []);
 
   const add = () => {
     addItem(productToCartItem(product), 1);
@@ -30,6 +34,9 @@ export default function ProductCard({ product }) {
           product.bestSeller && <span className="bq-badge">Best Seller</span>
         )}
       </Link>
+      <button className="bq-quick" onClick={() => setQuick(true)} aria-label={`Quick view: ${product.name}`}>
+        <Eye size={16} /> <span>Quick view</span>
+      </button>
       <div className="bq-body">
         <h3>
           <Link to={`/product/${product.slug}`}>{product.name}</Link>
@@ -40,13 +47,20 @@ export default function ProductCard({ product }) {
         <button className="bq-add" onClick={add} disabled={product.stock === 'out'}>
           {product.stock === 'out' ? 'Sold out' : 'Add to cart'}
         </button>
-        <button
-          className="bq-inquire"
-          onClick={() => openChat({ product, draft: `Hi! I'd like to ask about the ${product.name}. ` })}
-        >
-          <MessageCircle size={13} /> Inquire about this item
-        </button>
+        <div className="bq-links">
+          <Link to={`/product/${product.slug}`} className="bq-details">
+            View details <ArrowRight size={13} />
+          </Link>
+          <button
+            className="bq-inquire"
+            onClick={() => openChat({ product, draft: `Hi! I'd like to ask about the ${product.name}. ` })}
+            aria-label={`Inquire about ${product.name}`}
+          >
+            <MessageCircle size={13} /> Inquire
+          </button>
+        </div>
       </div>
+      {quick && <QuickView product={product} onClose={closeQuick} />}
     </article>
   );
 }

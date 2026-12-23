@@ -4,7 +4,6 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
 import ScrollToTop from './components/ScrollToTop';
-import MobileTabBar from './components/MobileTabBar';
 import useReveal from './components/useReveal';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
@@ -56,7 +55,6 @@ function Site() {
       </main>
       <Footer />
       <ChatWidget />
-      <MobileTabBar />
     </>
   );
 }

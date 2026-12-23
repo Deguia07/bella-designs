@@ -2,7 +2,7 @@
    ADMIN DASHBOARD
    ===================================================================== */
 body.is-admin { background: #f7f2ee; padding-bottom: 0 !important; }
-body.is-admin .chat-fab, body.is-admin .tab-bar, body.is-admin .mobile-tabbar { display: none !important; }
+body.is-admin .chat-fab { display: none !important; }
 .admin { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
 .admin-side { background: #1f1a17; color: #eadfd8; display: flex; flex-direction: column; padding: 22px 14px; position: sticky; top: 0; height: 100vh; }
 .admin-brand { display: block; padding: 4px 10px 22px; }

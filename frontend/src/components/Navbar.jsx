@@ -136,6 +136,12 @@ export default function Navbar() {
             <X size={22} />
           </button>
         </div>
+        {isAdmin && (
+          <Link to="/admin" className="drawer-admin" onClick={() => setMenuOpen(false)}>
+            <LayoutDashboard size={18} />
+            <span><strong>Admin dashboard</strong><small>Orders, messages, products</small></span>
+          </Link>
+        )}
         <nav className="drawer-links" aria-label="Mobile">
           {NAV_LINKS.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.end}>
@@ -144,7 +150,7 @@ export default function Navbar() {
           ))}
           <NavLink to="/cart">Cart {count > 0 && `(${count})`}</NavLink>
           {user ? (
-            <NavLink to={isAdmin ? '/admin' : '/account'}>{isAdmin ? 'Admin dashboard' : 'My account'}</NavLink>
+            !isAdmin && <NavLink to="/account">My account</NavLink>
           ) : (
             <NavLink to="/login">Log in / Sign up</NavLink>
           )}

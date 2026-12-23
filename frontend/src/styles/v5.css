@@ -382,32 +382,18 @@ html, body { overflow-x: clip; }
   .drawer-links a:active { padding-left: 10px; }
   .drawer-overlay { backdrop-filter: blur(2px); }
 
-  /* bottom tab bar: small pill marker, gentle icon lift, press feedback */
-  .tabbar a, .tabbar button { transition: color .25s; -webkit-tap-highlight-color: transparent; }
-  .tabbar a svg, .tabbar button svg { transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
-  .tabbar a::before { content: ''; position: absolute; top: -6px; left: 50%; width: 22px; height: 3px; margin-left: -11px; border-radius: 0 0 3px 3px; background: var(--rose-500); transform: scaleX(0); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-  .tabbar a.active::before { transform: scaleX(1); }
-  .tabbar a.active svg { transform: translateY(-2px); color: var(--rose-500); }
-  .tabbar a:active svg, .tabbar button:active svg { transform: scale(.85); }
-  .tab-badge { animation: pop .4s cubic-bezier(.3,1.6,.5,1); }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
-  .navbar, .drawer, .drawer-links a, .tabbar a::before, .tabbar svg { transition: none !important; }
+  .navbar, .drawer, .drawer-links a { transition: none !important; }
   .drawer-links a { opacity: 1; transform: none; }
   .navbar.is-away { transform: none; }
 }
 
-/* phones: the cart lives in the bottom tab bar, so the header keeps only search + account */
-@media (max-width: 760px) {
-  .nav-actions .cart-btn { display: none; }
-  .tabbar span { letter-spacing: .01em; }
-  .tabbar { border-radius: 0; }
-}
 .pd-sticky { display: none; }
 @media (max-width: 760px) {
   .pd-sticky {
-    display: flex; align-items: center; gap: 12px; position: fixed; left: 10px; right: 10px; z-index: 65;
-    bottom: calc(70px + env(safe-area-inset-bottom)); padding: 8px 8px 8px 16px; border-radius: 16px;
+    display: flex; align-items: center; gap: 12px; position: fixed; left: 10px; z-index: 65;
+    bottom: calc(16px + env(safe-area-inset-bottom)); right: 84px; padding: 8px 8px 8px 16px; border-radius: 16px;
     background: rgba(255, 252, 249, .97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--line); box-shadow: 0 8px 26px rgba(80, 50, 35, .14);
     transform: translateY(calc(100% + 90px)); transition: transform .4s cubic-bezier(.2, .8, .2, 1);
@@ -419,3 +405,83 @@ html, body { overflow-x: clip; }
   .pd-sticky .btn { flex: none; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) { .pd-sticky { transition: none; } }
+/* admin shortcut on the customer site (phones) */
+.drawer-admin {
+  display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px;
+  background: #241914; color: #f6ece5;
+}
+.drawer-admin svg { color: #f3c9b9; flex: none; }
+.drawer-admin strong { display: block; font-weight: 600; font-size: .92rem; }
+.drawer-admin small { display: block; font-size: .74rem; color: rgba(246, 236, 229, .65); }
+
+/* ---- product card: quick view + view details ---- */
+.bq-card { position: relative; }
+.bq-quick {
+  position: absolute; top: 12px; right: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 10px; border: 0; border-radius: 99px; cursor: pointer; font: inherit; font-size: .78rem;
+  background: rgba(255, 252, 249, .94); color: var(--ink); box-shadow: 0 4px 14px rgba(40, 25, 18, .14);
+  transition: opacity .25s, transform .25s, background .2s;
+}
+.bq-quick:hover { background: #fff; }
+.bq-quick:focus-visible { outline: 2px solid var(--cocoa); outline-offset: 2px; }
+@media (hover: hover) {
+  .bq-quick { opacity: 0; transform: translateY(-4px); }
+  .bq-card:hover .bq-quick, .bq-quick:focus-visible { opacity: 1; transform: none; }
+}
+@media (hover: none) {
+  .bq-quick { width: 36px; padding: 0; justify-content: center; }
+  .bq-quick span { display: none; }
+}
+.bq-links { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+.bq-links .bq-inquire { margin-top: 0; }
+.bq-details { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; color: var(--ink); letter-spacing: .02em; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.bq-details svg { transition: transform .25s; }
+.bq-details:hover svg { transform: translateX(3px); }
+@media (max-width: 600px) {
+  .bq-links { gap: 10px; }
+  .bq-details, .bq-links .bq-inquire { font-size: .72rem; }
+  .bq-quick { top: 8px; right: 8px; width: 32px; height: 32px; }
+}
+
+/* ---- quick view window ---- */
+.qv-overlay { position: fixed; inset: 0; z-index: 120; background: rgba(40, 25, 18, .5); display: grid; place-items: center; padding: 20px; animation: fade .2s; overflow-y: auto; }
+.qv {
+  position: relative; width: 100%; max-width: 880px; background: var(--cream, #fbf7f3); border-radius: 18px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 24px 60px rgba(40, 25, 18, .3); animation: rise .3s cubic-bezier(.2, .8, .2, 1);
+}
+.qv-close { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(255, 252, 249, .92); border-radius: 50%; }
+.qv-media { background: #f1e6dc; display: flex; flex-direction: column; }
+.qv-photo { aspect-ratio: 1 / 1; overflow: hidden; }
+.qv-photo .product-art, .qv-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.qv-thumbs { display: flex; gap: 8px; padding: 10px; }
+.qv-thumbs button { width: 54px; height: 54px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: none; opacity: .7; }
+.qv-thumbs button.on { border-color: var(--ink); opacity: 1; }
+.qv-thumbs .product-art, .qv-thumbs img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.qv-info { padding: 34px 30px 26px; display: flex; flex-direction: column; overflow-y: auto; max-height: min(88vh, 720px); }
+.qv-cat { margin: 0 0 4px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rose-500); font-weight: 600; }
+.qv-info h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 2rem; line-height: 1.15; margin: 0 0 10px; }
+.qv-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 1.35rem; font-weight: 600; margin: 0 0 14px; }
+.qv-price small { font-size: .82rem; font-weight: 400; color: var(--muted); }
+.qv-stock { margin-left: auto; align-self: center; font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--sage-100, #e8eee2); color: #4d6340; }
+.qv-stock.s-low { background: var(--champagne, #f3e6c8); color: #6b5426; }
+.qv-stock.s-out { background: #f1e3e1; color: #8f3a2f; }
+.qv-desc { margin: 0 0 14px; color: var(--ink-soft); line-height: 1.65; font-size: .92rem; }
+.qv-vars { list-style: none; padding: 14px 0; margin: 0 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 7px; font-size: .84rem; color: var(--ink-soft); }
+.qv-vars li { display: flex; gap: 7px; align-items: baseline; }
+.qv-vars svg { color: var(--rose-500); flex: none; transform: translateY(2px); }
+.qv-vars b { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.qv-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.qv-actions .btn { justify-content: center; }
+.qv-note { margin: 10px 0 0; font-size: .74rem; color: var(--muted); }
+.qv-chat { align-self: flex-start; margin-top: 12px; background: none; border: 0; padding: 0; font: inherit; font-size: .82rem; color: var(--cocoa); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.qv-chat:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  .qv-overlay { place-items: end center; padding: 0; }
+  .qv { grid-template-columns: 1fr; border-radius: 20px 20px 0 0; max-height: 92vh; overflow-y: auto; animation: qv-up .35s cubic-bezier(.2, .8, .2, 1); }
+  .qv-photo { aspect-ratio: 4 / 3; }
+  .qv-info { padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); max-height: none; overflow: visible; }
+  .qv-info h2 { font-size: 1.6rem; }
+  .qv-actions { grid-template-columns: 1fr; }
+}
+@keyframes qv-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .qv, .qv-overlay, .bq-quick { animation: none !important; transition: none !important; } }
