@@ -18,10 +18,10 @@ const FILTERS = [
 ];
 
 const CANNED = [
-  'Thank you for your patience! Let me check this for you.',
-  'Yes, that adjustment is possible. We’ll send a digital proof for your approval.',
-  'Here are our payment details: GCash 0905 211 7402 (Bella Designs). Please send a screenshot once paid.',
-  'Your order is now in production. We’ll update you once it ships!',
+  { label: 'Checking for you', text: 'Thank you for your patience! Let me check this for you.' },
+  { label: 'Adjustment possible', text: 'Yes, that adjustment is possible. We’ll send a digital proof for your approval.' },
+  { label: 'Payment details', text: 'Here are our payment details: GCash 0905 211 7402 (Bella Designs). Please send a screenshot once paid.' },
+  { label: 'In production', text: 'Your order is now in production. We’ll update you once it ships!' },
 ];
 
 const realMessages = (c) => c.messages.filter((m) => !m.sample && m.from !== 'divider');
@@ -182,23 +182,35 @@ export default function Messages() {
                 })}
               </div>
 
-              <div className="canned">
-                {CANNED.map((t) => <button key={t} onClick={() => setDraft(t)}>{t.slice(0, 34)}…</button>)}
-              </div>
-              <form className="thread-input" onSubmit={send}>
-                <button type="button" className="btn btn-light btn-sm" onClick={suggest} title="Let the AI draft a reply to the last customer message">
-                  <Sparkles size={15} /> Suggest reply
-                </button>
-                <textarea
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) send(e); }}
-                  placeholder={aiOn ? 'Type to take over from the AI…' : `Reply as ${staff}…`}
-                  rows={2}
-                />
-                <button className="send-btn" disabled={!draft.trim()} aria-label="Send"><Send size={16} /></button>
+              <form className="composer" onSubmit={send}>
+                <div className="composer-quick" aria-label="Quick replies">
+                  <span>Quick replies</span>
+                  {CANNED.map((c) => (
+                    <button type="button" key={c.label} onClick={() => setDraft(c.text)} title={c.text}>{c.label}</button>
+                  ))}
+                </div>
+                <div className="composer-box">
+                  <textarea
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) send(e); }}
+                    placeholder={aiOn ? 'Type to take over from the AI…' : `Reply as ${staff}…`}
+                    rows={2}
+                    aria-label="Reply"
+                  />
+                  <div className="composer-bar">
+                    <button type="button" className="composer-ai" onClick={suggest} title="Let the AI draft a reply to the last customer message">
+                      <Sparkles size={14} /> Suggest reply
+                    </button>
+                    <span className="composer-hint">
+                      {aiOn ? 'Sending pauses the AI for this chat' : 'Enter to send · Shift + Enter for a new line'}
+                    </span>
+                    <button className="composer-send" disabled={!draft.trim()}>
+                      Send <Send size={14} />
+                    </button>
+                  </div>
+                </div>
               </form>
-              {aiOn && <p className="muted small thread-tip">Sending a message pauses the AI for this chat so you can take over.</p>}
             </>
           )}
         </section>

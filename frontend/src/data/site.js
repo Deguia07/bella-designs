@@ -7,9 +7,9 @@ export const site = {
   // The Facebook page links to Shopee. Replace with the exact shop URL once known.
   shopee: 'https://shopee.ph/',
   // Leave empty until the real accounts are confirmed; empty links are hidden on the site.
-  instagram: '' /* add the real Instagram URL here — @belladesignsph does not exist */,
+  instagram: 'https://www.instagram.com/belladesigns_ph/',
   tiktok: '' /* add the real TikTok URL here */,
-  handle: '@belladesignsph',
+  handle: '@belladesigns_ph',
   phone: '0905 211 7402',
   phoneIntl: '+639052117402',
   email: 'belladesigns.mnl@gmail.com',

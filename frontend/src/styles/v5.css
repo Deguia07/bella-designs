@@ -355,3 +355,44 @@
 
 /* keep the tilted ribbon from causing sideways scroll (clip keeps sticky headers working) */
 html, body { overflow-x: clip; }
+
+/* ---- Mobile nav: minimal motion ---- */
+@media (max-width: 760px) {
+  /* header tucks away on scroll down, returns on scroll up */
+  .navbar { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; will-change: transform; }
+  .navbar.is-away { transform: translateY(-100%); box-shadow: none; }
+  .nav-actions .icon-btn, .nav-burger { transition: transform .15s ease, background .2s; }
+  .nav-actions .icon-btn:active, .nav-burger:active { transform: scale(.88); }
+
+  /* drawer: links glide in one after another, soft active marker */
+  .drawer { transition: transform .38s cubic-bezier(.2,.8,.2,1), visibility .38s; }
+  .drawer-links a { position: relative; opacity: 0; transform: translateX(-14px); transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1), color .2s, padding .25s; }
+  .drawer.open .drawer-links a { opacity: 1; transform: none; }
+  .drawer.open .drawer-links a:nth-child(1) { transition-delay: .06s; }
+  .drawer.open .drawer-links a:nth-child(2) { transition-delay: .10s; }
+  .drawer.open .drawer-links a:nth-child(3) { transition-delay: .14s; }
+  .drawer.open .drawer-links a:nth-child(4) { transition-delay: .18s; }
+  .drawer.open .drawer-links a:nth-child(5) { transition-delay: .22s; }
+  .drawer.open .drawer-links a:nth-child(6) { transition-delay: .26s; }
+  .drawer.open .drawer-links a:nth-child(7) { transition-delay: .30s; }
+  .drawer.open .drawer-links a:nth-child(8) { transition-delay: .34s; }
+  .drawer-links a.active { color: var(--rose-500); padding-left: 16px; }
+  .drawer-links a::before { content: ''; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--rose-500); transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1) .3s; }
+  .drawer-links a.active::before { transform: scale(1); }
+  .drawer-links a:active { padding-left: 10px; }
+  .drawer-overlay { backdrop-filter: blur(2px); }
+
+  /* bottom tab bar: small pill marker, gentle icon lift, press feedback */
+  .tabbar a, .tabbar button { transition: color .25s; -webkit-tap-highlight-color: transparent; }
+  .tabbar a svg, .tabbar button svg { transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+  .tabbar a::before { content: ''; position: absolute; top: -6px; left: 50%; width: 22px; height: 3px; margin-left: -11px; border-radius: 0 0 3px 3px; background: var(--rose-500); transform: scaleX(0); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .tabbar a.active::before { transform: scaleX(1); }
+  .tabbar a.active svg { transform: translateY(-2px); color: var(--rose-500); }
+  .tabbar a:active svg, .tabbar button:active svg { transform: scale(.85); }
+  .tab-badge { animation: pop .4s cubic-bezier(.3,1.6,.5,1); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .navbar, .drawer, .drawer-links a, .tabbar a::before, .tabbar svg { transition: none !important; }
+  .drawer-links a { opacity: 1; transform: none; }
+  .navbar.is-away { transform: none; }
+}

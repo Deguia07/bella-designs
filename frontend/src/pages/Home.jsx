@@ -198,7 +198,7 @@ function BehindTheCraft() {
               <div className="phone-profile">
                 <img src="/favicon.png" alt="" />
                 <div>
-                  <strong>@belladesignsph</strong>
+                  <strong>{site.handle}</strong>
                   <small>Create · Print · Cut · Inspire</small>
                 </div>
               </div>
@@ -294,7 +294,7 @@ export default function Home() {
       {/* FIND US STRIP */}
       <div className="find-strip">
         <div className="container">
-          <span>Follow @belladesignsph</span>
+          <span>Follow {site.handle}</span>
           <a href={site.facebook} target="_blank" rel="noreferrer"><FacebookIcon size={15} /> Facebook</a>
           {site.instagram && <a href={site.instagram} target="_blank" rel="noreferrer"><InstagramIcon size={15} /> Instagram</a>}
           <a href={site.messenger} target="_blank" rel="noreferrer"><MessengerIcon size={15} /> Messenger</a>

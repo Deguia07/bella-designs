@@ -14,7 +14,7 @@ export default function MobileTabBar() {
       <NavLink to="/packages"><Gift size={20} /><span>Packages</span></NavLink>
       <NavLink to="/cart" className="tab-cart">
         <ShoppingBag size={20} />
-        {count > 0 && <i className="tab-badge">{count > 99 ? '99+' : count}</i>}
+        {count > 0 && <i key={count} className="tab-badge">{count > 99 ? '99+' : count}</i>}
         <span>Cart</span>
       </NavLink>
       <button onClick={() => openChat()}><MessageCircle size={20} /><span>Chat</span></button>

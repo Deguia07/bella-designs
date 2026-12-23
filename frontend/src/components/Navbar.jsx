@@ -24,6 +24,7 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  const [away, setAway] = useState(false);
   const searchRef = useRef(null);
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -34,7 +35,16 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      // Phones: tuck the header away while scrolling down, bring it back on scroll up.
+      if (Math.abs(y - lastY) > 6) {
+        setAway(y > lastY && y > 140);
+        lastY = y;
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -58,7 +68,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`navbar ${scrolled ? 'is-scrolled' : ''} ${away && !menuOpen && !searchOpen ? 'is-away' : ''}`}>
       <div className="container nav-inner">
         <button className="icon-btn nav-burger" onClick={() => setMenuOpen(true)} aria-label="Open menu">
           <Menu size={22} />
@@ -93,7 +103,7 @@ export default function Navbar() {
           </Link>
           <Link to="/cart" className="icon-btn cart-btn" aria-label={`Cart, ${count} items`}>
             <ShoppingBag size={20} />
-            {count > 0 && <span className="badge">{count > 99 ? '99+' : count}</span>}
+            {count > 0 && <span key={count} className="badge">{count > 99 ? '99+' : count}</span>}
           </Link>
         </div>
       </div>
