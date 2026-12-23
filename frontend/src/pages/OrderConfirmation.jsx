@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { CircleCheck, Copy, MessageCircle, Printer } from 'lucide-react';
 import ProductArt from '../components/ProductArt';
+import { usePrintOrder } from '../components/OrderSlip';
 import { formatPeso, optionsText } from '../utils/format';
 import { useChat } from '../context/ChatContext';
 import { useToast } from '../context/ToastContext';
@@ -15,6 +16,7 @@ export default function OrderConfirmation() {
   const { state } = useLocation();
   const { openChat } = useChat();
   const toast = useToast();
+  const [printOrder, printPortal] = usePrintOrder();
   let order = state?.order;
   if (!order) {
     try {
@@ -126,10 +128,11 @@ export default function OrderConfirmation() {
           <button className="btn btn-outline" onClick={() => openChat({ draft: `Hi! I have a question about my order ${order.number}.` })}>
             <MessageCircle size={16} /> Message Us About This Order
           </button>
-          <button className="btn btn-light" onClick={() => window.print()}>
-            <Printer size={16} /> Print
+          <button className="btn btn-light" onClick={() => printOrder({ status: 'pending', paymentStatus: 'unpaid', ...order }, 'receipt')}>
+            <Printer size={16} /> Print receipt
           </button>
         </div>
+        {printPortal}
       </div>
     </div>
   );

@@ -40,16 +40,16 @@ export function Customers() {
       <section className="admin-card">
         <div className="table-tools"><label className="input-icon admin-search"><Search size={15} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, email or phone" /></label></div>
         <div className="table-scroll">
-          <table className="admin-table">
+          <table className="admin-table customers-table">
             <thead><tr><th>Customer</th><th>Type</th><th>Orders</th><th className="num">Spent</th><th>Last order</th><th /></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.email}>
-                  <td><strong>{r.name}</strong><small className="block muted">{r.email}{r.phone ? ` Â· ${r.phone}` : ''}</small></td>
+                  <td><strong>{r.name}</strong><small className="block muted">{r.email}{r.phone ? ` · ${r.phone}` : ''}</small></td>
                   <td>{r.account ? <span className="status-tag st-confirmed">Account</span> : <span className="status-tag">Guest</span>}</td>
-                  <td>{r.orders.length}</td>
+                  <td className="c-orders">{r.orders.length}<span className="m-lbl"> {r.orders.length === 1 ? 'order' : 'orders'}</span></td>
                   <td className="num">{peso0(r.spent)}</td>
-                  <td>{r.last ? shortDate(r.last) : 'â€”'}</td>
+                  <td className="c-last"><span className="m-lbl">Last </span>{r.last ? shortDate(r.last) : '—'}</td>
                   <td className="row-actions">
                     <button className="icon-btn" title="Message" onClick={() => message(r)}><MessageCircle size={15} /></button>
                     <a className="icon-btn" title="Email" href={`mailto:${r.email}`}><Mail size={15} /></a>
@@ -78,10 +78,10 @@ export function Inquiries() {
         {list.map((x, i) => (
           <article key={`${x.date}-${i}`} className={`admin-card inq ${x.handled ? 'done' : ''}`}>
             <header>
-              <div><strong>{x.name}</strong> <span className="muted small">Â· {x.email}{x.phone ? ` Â· ${x.phone}` : ''}</span></div>
+              <div><strong>{x.name}</strong> <span className="muted small">· {x.email}{x.phone ? ` · ${x.phone}` : ''}</span></div>
               <time className="muted small">{shortDate(x.date)}</time>
             </header>
-            {x.subject && <p className="inq-subject">{x.subject}{x.date_needed || x.weddingDate ? ` Â· wedding ${x.weddingDate || x.date_needed}` : ''}</p>}
+            {x.subject && <p className="inq-subject">{x.subject}{x.date_needed || x.weddingDate ? ` · wedding ${x.weddingDate || x.date_needed}` : ''}</p>}
             <p>{x.message}</p>
             <footer className="row-gap">
               <a className="btn btn-light btn-sm" href={`mailto:${x.email}?subject=${encodeURIComponent('Re: your inquiry to Bella Designs')}`}><Mail size={14} /> Reply by email</a>
@@ -97,7 +97,7 @@ export function Inquiries() {
 
 /* ---------------- Settings + talk to the assistant ---------------- */
 function AssistantPlayground({ name }) {
-  const [msgs, setMsgs] = useState([{ from: 'ai', text: `Hi! Iâ€™m ${name}. Ask me anything a customer might ask: prices, delivery, or an order number like BD-SAMPLE-1004. This is how Iâ€™ll answer them.` }]);
+  const [msgs, setMsgs] = useState([{ from: 'ai', text: `Hi! I’m ${name}. Ask me anything a customer might ask: prices, delivery, or an order number like BD-SAMPLE-1004. This is how I’ll answer them.` }]);
   const [draft, setDraft] = useState('');
   const ref = useRef(null);
   const send = (e) => {
@@ -119,7 +119,7 @@ function AssistantPlayground({ name }) {
         ))}
       </div>
       <form className="thread-input" onSubmit={send}>
-        <textarea rows={1} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) send(e); }} placeholder="Test a questionâ€¦" />
+        <textarea rows={1} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) send(e); }} placeholder="Test a question…" />
         <button className="send-btn" disabled={!draft.trim()} aria-label="Send"><Send size={16} /></button>
       </form>
     </section>
@@ -164,7 +164,7 @@ export function SettingsPage() {
           </section>
           <section className="admin-card">
             <header className="card-head"><h2>Prototype data</h2></header>
-            <p className="muted small">Everything (accounts, orders, chats, product edits) lives in this browserâ€™s storage. Resetting restores the original sample data.</p>
+            <p className="muted small">Everything (accounts, orders, chats, product edits) lives in this browser’s storage. Resetting restores the original sample data.</p>
             <button className="btn btn-light btn-sm danger-text" onClick={resetDemo}>Reset prototype data</button>
           </section>
         </div>

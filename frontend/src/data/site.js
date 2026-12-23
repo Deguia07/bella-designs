@@ -5,7 +5,7 @@ export const site = {
   facebook: 'https://www.facebook.com/profile.php?id=100089049450335',
   messenger: 'https://m.me/100089049450335',
   // The Facebook page links to Shopee. Replace with the exact shop URL once known.
-  shopee: 'https://shopee.ph/',
+  shopee: 'https://shopee.ph/bella.designs',
   // Leave empty until the real accounts are confirmed; empty links are hidden on the site.
   instagram: 'https://www.instagram.com/belladesigns_ph/',
   tiktok: '' /* add the real TikTok URL here */,

@@ -1,0 +1,47 @@
+/* =====================================================================
+   PRINTABLE ORDER SLIP — only visible on paper (body.printing-slip)
+   ===================================================================== */
+.print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  body.printing-slip { background: #fff !important; padding: 0 !important; }
+  body.printing-slip > *:not(.print-root) { display: none !important; }
+  body.printing-slip .print-root { display: block; }
+
+  .slip { font-family: 'Jost', Arial, sans-serif; color: #1c1917; font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slip h1, .slip h2 { font-family: 'Cormorant Garamond', Georgia, serif; margin: 0; }
+  .slip-head { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 2px solid #1c1917; }
+  .slip-logo { width: 150px; display: block; margin-bottom: 6px; }
+  .slip-biz { margin: 0; font-size: 9pt; color: #57504c; }
+  .slip-title { text-align: right; }
+  .slip-title h1 { font-size: 24pt; font-weight: 500; letter-spacing: .02em; margin-bottom: 6px; }
+  .slip-title dl { display: grid; grid-template-columns: auto auto; gap: 2px 12px; margin: 0; font-size: 9.5pt; justify-content: end; }
+  .slip-title dt { color: #8a807b; text-align: right; }
+  .slip-title dd { margin: 0; text-align: left; }
+
+  .slip-parties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 14px 0; border-bottom: 1px solid #ddd5d0; }
+  .slip h2 { font-family: 'Jost', Arial, sans-serif; font-size: 8pt; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: #a8533e; margin-bottom: 4px; }
+  .slip-parties p { margin: 0; }
+
+  .slip-items { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .slip-items th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: #8a807b; font-weight: 500; padding: 6px 8px; border-bottom: 1px solid #1c1917; }
+  .slip-items td { padding: 9px 8px; border-bottom: 1px solid #ebe4df; vertical-align: top; }
+  .slip-items tr { break-inside: avoid; }
+  .slip-items small { display: block; color: #6f6763; font-size: 8.5pt; }
+  .slip-items .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .slip-items .chk { width: 22px; text-align: center; padding-left: 0; padding-right: 0; }
+  .slip-items .box { display: inline-block; width: 12px; height: 12px; border: 1.2px solid #1c1917; border-radius: 2px; }
+
+  .slip-bottom { display: grid; grid-template-columns: 1fr 260px; gap: 24px; break-inside: avoid; }
+  .slip-notes p { margin: 0 0 12px; }
+  .slip-line { border-bottom: 1px solid #9a918c; height: 20px; width: 200px; }
+  .slip-totals { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 0; align-self: start; }
+  .slip-totals dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .slip-totals .grand { font-weight: 600; font-size: 12pt; border-top: 1px solid #1c1917; padding-top: 6px; margin-top: 4px; }
+  .slip-totals .due { color: #a8533e; font-weight: 600; }
+
+  .slip-foot { margin-top: 26px; padding-top: 12px; border-top: 1px dashed #c9bfb9; text-align: center; font-size: 8.5pt; color: #6f6763; break-inside: avoid; }
+  .slip-foot p { margin: 0; }
+  .slip-thanks { font-family: 'Great Vibes', cursive; font-size: 20pt; color: #a8533e; margin-bottom: 4px !important; }
+}

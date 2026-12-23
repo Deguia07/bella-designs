@@ -396,3 +396,26 @@ html, body { overflow-x: clip; }
   .drawer-links a { opacity: 1; transform: none; }
   .navbar.is-away { transform: none; }
 }
+
+/* phones: the cart lives in the bottom tab bar, so the header keeps only search + account */
+@media (max-width: 760px) {
+  .nav-actions .cart-btn { display: none; }
+  .tabbar span { letter-spacing: .01em; }
+  .tabbar { border-radius: 0; }
+}
+.pd-sticky { display: none; }
+@media (max-width: 760px) {
+  .pd-sticky {
+    display: flex; align-items: center; gap: 12px; position: fixed; left: 10px; right: 10px; z-index: 65;
+    bottom: calc(70px + env(safe-area-inset-bottom)); padding: 8px 8px 8px 16px; border-radius: 16px;
+    background: rgba(255, 252, 249, .97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line); box-shadow: 0 8px 26px rgba(80, 50, 35, .14);
+    transform: translateY(calc(100% + 90px)); transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+  }
+  .pd-sticky.show { transform: none; }
+  .pd-sticky-info { flex: 1; min-width: 0; line-height: 1.25; }
+  .pd-sticky-info strong { display: block; font-weight: 500; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pd-sticky-info span { font-size: .8rem; color: var(--rose-500); font-weight: 600; }
+  .pd-sticky .btn { flex: none; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .pd-sticky { transition: none; } }

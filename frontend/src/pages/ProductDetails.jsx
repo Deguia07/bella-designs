@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ChevronRight, MessageCircle, ShoppingBag, Sparkles, Star, Truck, Wand2, Zap } from 'lucide-react';
 import ProductArt from '../components/ProductArt';
@@ -27,6 +27,16 @@ export default function ProductDetails() {
   const [qty, setQty] = useState(1);
   const [view, setView] = useState(0);
   const [tab, setTab] = useState('description');
+  // phones: show a slim sticky buy bar once the main buttons scroll out of view
+  const buyRef = useRef(null);
+  const [buyHidden, setBuyHidden] = useState(false);
+  useEffect(() => {
+    const el = buyRef.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(([e]) => setBuyHidden(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [slug]);
 
   useEffect(() => {
     setOptions(defaultOptions(product?.variations));
@@ -123,7 +133,7 @@ export default function ProductDetails() {
               </fieldset>
             ))}
 
-            <div className="pd-buy">
+            <div className="pd-buy" ref={buyRef}>
               <QuantitySelector value={qty} onChange={setQty} />
               <button className="btn btn-primary pd-add" onClick={addToCart} disabled={product.stock === 'out'}>
                 <ShoppingBag size={16} /> {product.stock === 'out' ? 'Sold out' : 'Add to Cart'}
@@ -219,6 +229,15 @@ export default function ProductDetails() {
             </div>
           </section>
         )}
+      </div>
+      <div className={`pd-sticky ${buyHidden ? 'show' : ''}`} aria-hidden={!buyHidden}>
+        <div className="pd-sticky-info">
+          <strong>{product.name}</strong>
+          <span>{formatPeso(product.price * qty)}{qty > 1 ? ` · ${qty} pcs` : ''}</span>
+        </div>
+        <button className="btn btn-primary btn-sm" onClick={addToCart} disabled={product.stock === 'out'} tabIndex={buyHidden ? 0 : -1}>
+          <ShoppingBag size={15} /> {product.stock === 'out' ? 'Sold out' : 'Add'}
+        </button>
       </div>
     </div>
   );

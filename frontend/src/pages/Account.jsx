@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import {
-  ChevronDown, Gift, HelpCircle, LogOut, MessageCircle, Package, Pencil, ShoppingBag, Truck,
+  ChevronDown, FileText, Gift, HelpCircle, LogOut, MessageCircle, Package, Pencil, ShoppingBag, Truck,
 } from 'lucide-react';
 import ProductArt from '../components/ProductArt';
+import { usePrintOrder } from '../components/OrderSlip';
 import { useAuth } from '../store/auth';
 import { ORDER_STATUSES, PAYMENT_STATUSES, statusInfo, useOrders } from '../store/orders';
 import { useChat } from '../context/ChatContext';
@@ -54,6 +55,7 @@ export default function Account() {
   const [editing, setEditing] = useState(false);
   const [profile, setProfile] = useState({ name: user?.name || '', phone: user?.phone || '' });
   const [openId, setOpenId] = useState(undefined);
+  const [printOrder, printPortal] = usePrintOrder();
 
   if (!user) return <Navigate to="/login?next=/account" replace />;
 
@@ -165,6 +167,7 @@ export default function Account() {
                         {o.items[0]?.slug && o.items[0].type !== 'package' && (
                           <Link to={`/product/${o.items[0].slug}`} className="btn btn-light btn-sm"><ShoppingBag size={14} /> Buy again</Link>
                         )}
+                        <button className="btn btn-light btn-sm" onClick={() => printOrder(o, 'receipt')}><FileText size={14} /> Print receipt</button>
                       </div>
                     </div>
                   )}
@@ -214,6 +217,7 @@ export default function Account() {
           </aside>
         </div>
       </div>
+      {printPortal}
     </div>
   );
 }
