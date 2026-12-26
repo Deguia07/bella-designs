@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ArrowRight, Check, ChevronLeft, ChevronRight, HelpCircle, MessageCircle, Palette, Play, Plus, ShieldCheck,
-  ShoppingBag, Sparkles, Star, Truck, Wand2,
+  ArrowRight, Check, ChevronRight, MessageCircle, Palette, Play, Plus, ShoppingBag, Sparkles, Star, Wand2,
 } from 'lucide-react';
-import ProductArt from '../components/ProductArt';
+import HeroArt, { Swash } from '../components/HeroArt';
 import ProductCard from '../components/ProductCard';
 import SectionTitle from '../components/SectionTitle';
 import { FacebookIcon, InstagramIcon, MessengerIcon, ShopBagIcon } from '../components/SocialIcons';
@@ -13,10 +12,8 @@ import { usePackages, useProducts } from '../store/catalog';
 
 import { faqGroups } from '../data/faqs';
 import { site } from '../data/site';
-import { formatPeso, productToCartItem } from '../utils/format';
-import { useCart } from '../context/CartContext';
+import { formatPeso } from '../utils/format';
 import { useChat } from '../context/ChatContext';
-import { useToast } from '../context/ToastContext';
 import { AccordionItem } from './FAQs';
 
 const PAGE_SIZE = 8;
@@ -38,15 +35,6 @@ const HOME_FAQS = [
   faq('cancellations', 0),
 ].filter(Boolean);
 
-function useAddToCart() {
-  const { addItem } = useCart();
-  const toast = useToast();
-  return (p) => {
-    addItem(productToCartItem(p), 1);
-    toast(`${p.name} added to cart`, { to: '/cart', label: 'View cart' });
-  };
-}
-
 /* ---------- Featured items with category tabs + progressive reveal ---------- */
 function FeaturedItems() {
   const products = useProducts();
@@ -66,7 +54,7 @@ function FeaturedItems() {
   return (
     <section className="section" id="collection">
       <div className="container">
-        <SectionTitle script="handmade with love" title="Featured Wedding Items" subtitle="Real pieces from our studio, personalized for you" />
+        <SectionTitle script="The Collection" title="Featured Wedding Items" subtitle="Real pieces from our studio, personalized for you" />
         <div className="chip-row center-row showcase-tabs">
           <button className={`chip ${tab === 'featured' ? 'active' : ''}`} onClick={() => pick('featured')}>All</button>
           {categories.map((c) => (
@@ -90,70 +78,6 @@ function FeaturedItems() {
           ) : (
             <Link to="/shop" className="btn btn-outline">Shop the full collection <ArrowRight size={16} /></Link>
           )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Popular products carousel ---------- */
-function PopularCarousel() {
-  const products = useProducts();
-  const trackRef = useRef(null);
-  const [index, setIndex] = useState(0);
-  const add = useAddToCart();
-  const popular = [...products].filter((p) => p.bestSeller).sort((a, b) => b.reviews - a.reviews);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return undefined;
-    const onScroll = () => {
-      const card = el.firstElementChild;
-      if (!card) return;
-      const step = card.getBoundingClientRect().width + 20;
-      setIndex(Math.min(popular.length - 1, Math.round(el.scrollLeft / step)));
-    };
-    el.addEventListener('scroll', onScroll, { passive: true });
-    return () => el.removeEventListener('scroll', onScroll);
-  }, [popular.length]);
-
-  const go = (dir) => {
-    const el = trackRef.current;
-    const card = el?.firstElementChild;
-    if (card) el.scrollBy({ left: dir * (card.getBoundingClientRect().width + 20), behavior: 'smooth' });
-  };
-
-  return (
-    <section className="section section-tint">
-      <div className="container">
-        <div className="carousel-head">
-          <div>
-            <span className="script-accent left">customer favorites</span>
-            <h2>Popular Products</h2>
-          </div>
-          <div className="carousel-nav">
-            <span className="carousel-count">{index + 1} / {popular.length}</span>
-            <button className="icon-btn" onClick={() => go(-1)} disabled={index === 0} aria-label="Previous"><ChevronLeft size={20} /></button>
-            <button className="icon-btn" onClick={() => go(1)} disabled={index >= popular.length - 1} aria-label="Next"><ChevronRight size={20} /></button>
-          </div>
-        </div>
-        <div className="carousel-track popular-track" ref={trackRef}>
-          {popular.map((p) => (
-            <article key={p.id} className="tool-card popular-card">
-              <Link to={`/product/${p.slug}`} className="tool-media">
-                <ProductArt art={p.art} name={p.name} image={p.image} />
-              </Link>
-              <div className="tool-body">
-                <span className="rating"><Star size={12} fill="currentColor" /> {p.rating} · {p.reviews} sample reviews</span>
-                <h3><Link to={`/product/${p.slug}`}>{p.name}</Link></h3>
-                <p>{p.short}</p>
-                <div className="popular-foot">
-                  <strong>{formatPeso(p.price)}</strong>
-                  <button className="btn btn-primary btn-sm" onClick={() => add(p)}><ShoppingBag size={14} /> Add</button>
-                </div>
-              </div>
-            </article>
-          ))}
         </div>
       </div>
     </section>
@@ -229,7 +153,7 @@ function BehindTheCraft() {
         </div>
 
         <div className="craft-copy">
-          <span className="script-accent left">behind the craft</span>
+          <span className="script-accent left">Behind the Craft</span>
           <h2>Watch How We Make It</h2>
           <p className="muted">Create · Print · Cut · Inspire. See our latest work on our Facebook page.</p>
           <ul className="craft-list">
@@ -242,7 +166,7 @@ function BehindTheCraft() {
               </li>
             ))}
           </ul>
-          <a href={site.tiktok || site.facebook} target="_blank" rel="noreferrer" className="btn-cocoa">
+          <a href={site.tiktok || site.facebook} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg-lux">
             {site.tiktok ? 'Follow us on TikTok' : 'See more on Facebook'} <ChevronRight size={18} />
           </a>
         </div>
@@ -266,7 +190,7 @@ function PlanningGuide() {
           <span className="eyebrow-caps">Wedding guide</span>
           <h2 className="guide-title">Get Started<br />With the Details</h2>
           <p className="muted">Not sure where to begin? These quick guides help you plan your invitations, souvenirs and timeline.</p>
-          <Link to="/packages" className="btn-cocoa">Explore Packages <ChevronRight size={18} /></Link>
+          <Link to="/packages" className="btn btn-primary btn-lg-lux">Explore Packages <ChevronRight size={18} /></Link>
         </div>
         <ul className="guide-list">
           {GUIDES.map((g) => (
@@ -304,10 +228,11 @@ export default function Home() {
 
       {/* HERO */}
       <section className="hero hero-v3">
+        <HeroArt />
         <div className="container hero-inner">
           <div className="hero-copy">
             <span className="script-accent left">Bella Designs</span>
-            <h1>Made with Love, Designed for Your Special Moments.</h1>
+            <h1>Made with <span className="ha-word">Love<Swash /></span>, Designed for Your Special Moments.</h1>
             <p>
               Personalized wedding invitations, souvenirs, signage and gifts, created, printed and handcrafted in
               Cainta for couples who love the little details.
@@ -343,7 +268,7 @@ export default function Home() {
             </figure>
           </div>
           <div className="intro-copy">
-            <span className="script-accent left">hello, we're</span>
+            <span className="script-accent left">The Studio</span>
             <h2>Bella Designs</h2>
             <p>
               A creative studio in Cainta, Rizal offering personalized gifts, invitations, printing and crafts. We
@@ -380,12 +305,11 @@ export default function Home() {
       </section>
 
       <FeaturedItems />
-      <PopularCarousel />
 
       {/* HOW IT WORKS */}
       <section className="section">
         <div className="container">
-          <SectionTitle script="simple & easy" title="Four Steps to Your Special Day" />
+          <SectionTitle script="How It Works" title="Four Steps to Your Special Day" />
           <ol className="steps-grid">
             {STEPS.map((s) => (
               <li key={s.n} className="step-card">
@@ -403,7 +327,7 @@ export default function Home() {
       {/* PACKAGES */}
       <section className="section section-tint">
         <div className="container">
-          <SectionTitle script="for every celebration" title="Wedding Packages" subtitle="Coordinated sets that make planning simpler" />
+          <SectionTitle script="Wedding Packages" title="Curated Sets for Your Day" subtitle="Coordinated sets that make planning simpler" />
           <div className="pkg-row">
             {packages.map((pk) => (
               <article key={pk.id} className={`pkg-tile ${pk.popular ? 'is-popular' : ''}`}>
@@ -437,7 +361,7 @@ export default function Home() {
       {/* CUSTOMIZATION INQUIRY */}
       <section className="section">
         <div className="container">
-          <SectionTitle script="make it yours" title="Love a Design but Want a Small Change?" />
+          <SectionTitle script="Customization" title="Love a Design but Want a Small Change?" />
           <div className="two-ways">
             <div className="way-card">
               <span className="way-icon"><ShoppingBag size={24} strokeWidth={1.4} /></span>
@@ -465,45 +389,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CUSTOMER ASSISTANCE */}
-      <section className="section section-tint">
-        <div className="container">
-          <SectionTitle script="we're here for you" title="Customer Assistance" subtitle="Questions before you order? Reach us anytime." />
-          <div className="benefit-grid">
-            <button className="benefit-card" onClick={() => openChat()}>
-              <MessageCircle size={26} strokeWidth={1.3} />
-              <h3>Chat with Bella Designs</h3>
-              <p>Ask about products, colors, sizes or small adjustments.</p>
-              <span className="text-link">Start chatting <ArrowRight size={14} /></span>
-            </button>
-            <a className="benefit-card" href={site.messenger} target="_blank" rel="noreferrer">
-              <MessengerIcon size={26} />
-              <h3>Messenger</h3>
-              <p>Message our Facebook page for quick replies.</p>
-              <span className="text-link">Open Messenger <ArrowRight size={14} /></span>
-            </a>
-            <Link to="/faqs" className="benefit-card">
-              <HelpCircle size={26} strokeWidth={1.3} />
-              <h3>FAQs</h3>
-              <p>Ordering, payments, couriers and delivery.</p>
-              <span className="text-link">Read FAQs <ArrowRight size={14} /></span>
-            </Link>
-            <Link to="/contact" className="benefit-card">
-              <Truck size={26} strokeWidth={1.3} />
-              <h3>Delivery & Contact</h3>
-              <p>{site.phone} · {site.email}</p>
-              <span className="text-link">Contact us <ArrowRight size={14} /></span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <PlanningGuide />
 
       {/* FAQ */}
       <section className="section">
         <div className="container narrow">
-          <SectionTitle script="good to know" title="Frequently Asked Questions" />
+          <SectionTitle script="Good to Know" title="Frequently Asked Questions" />
           {HOME_FAQS.map((f, i) => (
             <AccordionItem
               key={f.q}

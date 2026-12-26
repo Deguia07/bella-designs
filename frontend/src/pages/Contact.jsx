@@ -34,7 +34,7 @@ export default function Contact() {
       <div className="page-head">
         <div className="container">
           <h1>Contact Us</h1>
-          <p>We'd love to help with your wedding details ♡</p>
+          <p>We'd love to help with your wedding details.</p>
         </div>
       </div>
 

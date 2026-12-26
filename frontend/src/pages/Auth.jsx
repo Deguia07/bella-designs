@@ -53,7 +53,7 @@ export default function Auth({ mode = 'login' }) {
         <aside className="auth-art" aria-hidden="true">
           <img src="/images/products/wax-seal-invitation.jpg" alt="" />
           <div className="auth-art-note">
-            <span className="script-accent left">for your big day</span>
+            <span className="script-accent left">For Your Big Day</span>
             <p>Save your details, follow your orders and keep every conversation with us in one place.</p>
           </div>
         </aside>

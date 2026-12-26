@@ -106,7 +106,7 @@ export function OrderSlip({ order, variant = 'packing' }) {
       </div>
 
       <footer className="slip-foot">
-        <p className="slip-thanks">Thank you for choosing Bella Designs ♡</p>
+        <p className="slip-thanks">Thank you for choosing Bella Designs.</p>
         <p>Questions about this order? Message us on Facebook or email {site.email} with your order number.
           {order.sample ? ' · Sample order (prototype)' : ''}</p>
       </footer>

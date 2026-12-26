@@ -12,7 +12,7 @@ export default function About() {
     <div className="page">
       <div className="page-head">
         <div className="container">
-          <span className="script-accent">our story</span>
+          <span className="script-accent">Our Story</span>
           <h1>About Bella Designs</h1>
           <p>Create · Print · Cut · Inspire</p>
         </div>
@@ -24,7 +24,7 @@ export default function About() {
             <img src="/images/brand-banner.jpg" alt="Bella Designs PH brand banner" className="intro-banner" />
           </div>
           <div className="intro-copy">
-            <span className="script-accent left">who we are</span>
+            <span className="script-accent left">Who We Are</span>
             <h2>A creative studio for personalized keepsakes</h2>
             <p>
               Bella Designs is a creative studio based in Cainta, Rizal, offering personalized gifts, invitations,
@@ -45,7 +45,7 @@ export default function About() {
         </section>
 
         <section className="section-sm">
-          <SectionTitle script="what we do" title="Products & Services" />
+          <SectionTitle script="What We Do" title="Products & Services" />
           <div className="cat-grid">
             {categories.map((c) => (
               <Link key={c.id} to={`/shop?category=${c.id}`} className="cat-tile">
@@ -60,7 +60,7 @@ export default function About() {
         </section>
 
         <section className="section-sm">
-          <SectionTitle script="our craft" title="How We Create" />
+          <SectionTitle script="Our Craft" title="How We Create" />
           <div className="values-grid four">
             <div className="value">
               <Sparkles size={28} strokeWidth={1.2} />

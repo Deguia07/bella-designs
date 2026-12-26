@@ -8,6 +8,7 @@ import { ToastProvider } from './context/ToastContext';
 import './styles/global.css';
 import './styles/v5.css';
 import './styles/admin.css';
+import './styles/luxe.css';
 import './styles/print.css';
 
 createRoot(document.getElementById('root')).render(

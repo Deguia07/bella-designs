@@ -485,3 +485,127 @@ html, body { overflow-x: clip; }
 }
 @keyframes qv-up { from { transform: translateY(100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .qv, .qv-overlay, .bq-quick { animation: none !important; transition: none !important; } }
+
+/* ---- phones/tablets: homepage hero follows the desktop look ---- */
+@media (max-width: 960px) {
+  .hero-v3 { padding: 30px 0 44px; }
+  .hero-v3 .hero-inner { gap: 30px; }
+  .hero-v3 .hero-copy { text-align: left; }
+  .hero-v3 .script-accent.left { text-align: left; }
+  .hero-v3 .hero-copy > p { margin-left: 0; margin-right: 0; }
+  .hero-v3 .hero-ctas { justify-content: flex-start; }
+  .hero-v3 .hero-micro { text-align: left; }
+  .hero-v3 .hero-collage { max-width: 560px; margin: 0; }
+}
+@media (max-width: 600px) {
+  .hero-v3 { padding: 24px 0 36px; }
+  .hero-v3 .script-accent { font-size: 2rem; margin-bottom: 4px; }
+  .hero-v3 h1 { font-size: clamp(2.3rem, 10.5vw, 2.9rem); line-height: 1.06; margin-bottom: 14px; }
+  .hero-v3 .hero-copy > p { font-size: .98rem; line-height: 1.65; margin-bottom: 22px; }
+  .hero-v3 .hero-ctas { flex-wrap: nowrap; gap: 10px; }
+  .hero-v3 .hero-ctas .btn { flex: 1 1 0; justify-content: center; padding-left: 10px; padding-right: 10px; font-size: .9rem; white-space: nowrap; }
+  .hero-v3 .hero-micro { letter-spacing: .24em; margin-top: 16px !important; }
+  .hero-v3 .hero-collage { aspect-ratio: 5 / 4.6; margin-top: 4px; }
+  .hc-badge { font-size: .72rem; padding: 6px 11px; left: 4%; bottom: 4%; }
+
+  /* social strip: one swipeable row, same as the desktop strip */
+  .find-strip .container { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 18px; padding-left: 16px; padding-right: 16px; }
+  .find-strip .container::-webkit-scrollbar { display: none; }
+  .find-strip .container > * { flex-shrink: 0; }
+  .find-strip .container > span { display: inline; }
+}
+@media (max-width: 360px) {
+  .hero-v3 .hero-ctas { flex-wrap: wrap; }
+}
+@media (min-width: 700px) and (max-width: 960px) {
+  .hero-v3 .hero-inner { grid-template-columns: 1fr .95fr; gap: 28px; }
+  .hero-v3 h1 { font-size: clamp(2.3rem, 5.4vw, 3rem); }
+  .hero-v3 .hero-copy > p { font-size: .95rem; }
+}
+
+/* ======================================================
+   HERO GRAPHICS: soft color blobs, botanical sprigs,
+   twinkling sparkles, drifting petals, and a hand-drawn swash under "Love".
+   ====================================================== */
+.hero-v3 { position: relative; isolation: isolate; }
+.hero-v3 .hero-inner { position: relative; z-index: 2; }
+.ha { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+
+/* soft blobs drifting behind everything */
+.ha-blob { position: absolute; border-radius: 50%; filter: blur(50px); opacity: .55; animation: ha-drift 18s ease-in-out infinite alternate; }
+.ha-blob.b1 { width: 380px; height: 380px; background: #f4cdbf; top: -120px; right: 8%; }
+.ha-blob.b2 { width: 300px; height: 300px; background: #efe0c2; bottom: -120px; left: -60px; animation-duration: 22s; }
+.ha-blob.b3 { width: 220px; height: 220px; background: #dfe6d6; top: 40%; left: 42%; opacity: .4; animation-duration: 26s; animation-delay: -6s; }
+@keyframes ha-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(30px, 24px) scale(1.08); } }
+
+/* hand-drawn swash under "Love" */
+.ha-word { position: relative; display: inline-block; white-space: nowrap; }
+.ha-swash { position: absolute; left: -2%; right: -4%; bottom: -.08em; width: 106%; height: .32em; overflow: visible; }
+.ha-swash path { fill: none; stroke: var(--rose-500); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; animation: ha-draw 1.4s cubic-bezier(.6, 0, .2, 1) .9s forwards; opacity: .85; }
+@keyframes ha-draw { to { stroke-dashoffset: 0; } }
+
+/* botanical sprigs: draw in, then sway gently */
+.ha-sprig { position: absolute; width: 110px; height: 150px; overflow: visible; transform-origin: 50% 100%; animation: ha-sway 6s ease-in-out 2s infinite alternate; }
+.ha-sprig .stem { fill: none; stroke: #9aab8c; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 170; stroke-dashoffset: 170; animation: ha-draw 1.6s ease .3s forwards; }
+.ha-sprig .leaf { fill: #c9d4bd; stroke: #9aab8c; stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ha-leaf .6s cubic-bezier(.3, 1.4, .5, 1) forwards; }
+.ha-sprig .bud { fill: #e7b3a3; opacity: 0; animation: ha-leaf .5s ease 1.5s forwards; }
+.ha-sprig.s1 { top: 4%; right: 2%; transform: rotate(18deg); }
+.ha-sprig.s2 { bottom: 4%; left: 41%; width: 86px; height: 118px; transform: rotate(-22deg); animation-delay: 3s; }
+@keyframes ha-leaf { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes ha-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+
+/* sparkles */
+.ha-spark { position: absolute; width: 18px; height: 18px; fill: #d9a24f; opacity: 0; animation: ha-twinkle 3.2s ease-in-out infinite; }
+.ha-spark.k1 { top: 18%; left: 47%; }
+.ha-spark.k2 { top: 12%; right: 24%; width: 13px; height: 13px; fill: var(--rose-500); }
+.ha-spark.k3 { bottom: 16%; right: 32%; width: 15px; height: 15px; }
+.ha-spark.k4 { top: 52%; left: 4%; width: 12px; height: 12px; fill: var(--rose-500); }
+@keyframes ha-twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 45%, 55% { opacity: .9; transform: scale(1) rotate(45deg); } }
+
+/* petals drifting down */
+.ha-petal { position: absolute; top: -20px; width: 12px; height: 9px; border-radius: 80% 10% 80% 10%; background: linear-gradient(135deg, #f3c4b4, #e7a491); opacity: 0; animation: ha-fall 14s linear infinite; }
+.ha-petal.p1 { left: 52%; animation-delay: 0s; }
+.ha-petal.p2 { left: 64%; animation-delay: 3s; width: 9px; height: 7px; }
+.ha-petal.p3 { left: 78%; animation-delay: 6s; }
+.ha-petal.p4 { left: 90%; animation-delay: 1.5s; width: 10px; height: 8px; background: linear-gradient(135deg, #f2e3c4, #e2c58f); }
+.ha-petal.p5 { left: 30%; animation-delay: 8s; width: 9px; height: 7px; }
+.ha-petal.p6 { left: 12%; animation-delay: 10.5s; }
+.ha-petal.p7 { left: 70%; animation-delay: 12s; background: linear-gradient(135deg, #f2e3c4, #e2c58f); }
+@keyframes ha-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  8% { opacity: .8; }
+  50% { transform: translate(-40px, 55vh) rotate(200deg); }
+  90% { opacity: .6; }
+  100% { opacity: 0; transform: translate(20px, 110vh) rotate(400deg); }
+}
+
+
+/* collage photos: gentle hover tilt on devices with a mouse */
+@media (hover: hover) {
+  .hero-collage .hc { transition: rotate .5s cubic-bezier(.2, .8, .2, 1), scale .5s cubic-bezier(.2, .8, .2, 1); }
+  .hero-collage:hover .hc-1 { rotate: -2deg; scale: 1.02; }
+  .hero-collage:hover .hc-2 { rotate: 2deg; scale: 1.02; }
+  .hero-collage:hover .hc-3 { rotate: 3deg; scale: 1.03; }
+}
+
+@media (max-width: 960px) {
+  .ha-sprig.s1 { top: auto; bottom: 34%; right: -10px; width: 80px; height: 110px; }
+  .ha-sprig.s2 { display: none; }
+  .ha-spark.k1 { top: 6%; left: auto; right: 10%; }
+  .ha-spark.k3 { bottom: 40%; right: 6%; }
+  .ha-blob.b3 { display: none; }
+}
+@media (min-width: 700px) and (max-width: 960px) {
+  .ha-sprig.s1 { bottom: auto; top: 6%; right: 1%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha-blob, .ha-sprig, .ha-petal, .ha-spark { animation: none !important; }
+  .ha-petal { display: none; }
+  .ha-spark { opacity: .7; }
+  .ha-swash path, .ha-sprig .stem { animation: none; stroke-dashoffset: 0; }
+  .ha-sprig .leaf, .ha-sprig .bud { animation: none; opacity: 1; }
+}
+@media (max-width: 600px) {
+  .ha-sprig.s1 { bottom: 30%; right: -18px; opacity: .8; }
+}

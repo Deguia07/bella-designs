@@ -103,9 +103,9 @@ export default function Shop() {
     <div className="page">
       <div className="page-head">
         <div className="container">
-          <span className="script-accent">shop the collection</span>
+          <span className="script-accent">The Collection</span>
           <h1>{activeCat ? activeCat.name : 'Our Products'}</h1>
-          <p>{activeCat ? activeCat.blurb : 'Turn your ideas into unforgettable moments ♡'}</p>
+          <p>{activeCat ? activeCat.blurb : 'Personalized wedding pieces, made by hand in Cainta.'}</p>
         </div>
       </div>
 

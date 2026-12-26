@@ -43,7 +43,7 @@ export default function FAQs() {
       <div className="page-head">
         <div className="container">
           <h1>FAQs</h1>
-          <p>Find answers to common questions ♡</p>
+          <p>Find answers to common questions.</p>
         </div>
       </div>
 
